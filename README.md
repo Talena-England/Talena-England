@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="2026-stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="2026-stats-light.svg">
-  <img alt="2026 in numbers: 524 commits, 310 deployments, 23 repos touched, 209 tickets completed" src="2026-stats-light.svg">
+  <img alt="2026 in numbers: 551 commits, 338 deployments, 24 repos touched, 238 tickets completed" src="2026-stats-light.svg">
 </picture>
 
 #### Projects I'm proud of
@@ -88,5 +88,27 @@ I also made all of them work with both of Otto's E2E suites, and I keep their do
 </picture>
 
 <sub>A manual verification run record, on made-up demo data. The workspace is internal, so its code stays private.</sub>
+
+</details>
+
+<details>
+<summary><b>Sir Tests-a-lot</b> · Slack bot that starts E2E test runs</summary>
+<br>
+
+I built Sir Tests-a-lot so anyone at Otto can start an E2E run without leaving Slack. Type `/run-tests` with a QA lane, a test suite, an e2e-tests branch and the ClickUp ticket, and the bot kicks off the run in GitHub Actions and replies in the channel with a link to it. Everything is optional: a bare `/run-tests` runs the full suite on the demo lane.
+
+```
+/run-tests --lane=qa12 --tests=client-connection --branch=main --ticket=https://app.clickup.com/t/abc123
+```
+
+It checks Slack's request signature before doing anything, answers inside Slack's three-second window and starts the run in the background, and replies with the valid suites if you ask for one that doesn't exist. Its run-starting code later became the **Start test run** button in Watchdog.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sir-tests-a-lot/sir-tests-a-lot-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/sir-tests-a-lot/sir-tests-a-lot-light.png">
+  <img alt="Slack channel: a /run-tests command, Sir Tests-a-lot replying that it is starting the E2E run with the lane, suite, branch and ticket, then a message only the requester sees with the link to the GitHub Actions run" src="assets/sir-tests-a-lot/sir-tests-a-lot-light.png">
+</picture>
+
+<sub>A mock of the bot's replies, on made-up demo values. Watchdog is internal, so the bot's code stays private.</sub>
 
 </details>
