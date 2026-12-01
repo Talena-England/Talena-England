@@ -103,6 +103,12 @@ I built Sir Tests-a-lot so anyone at Otto can start an E2E run without leaving S
 
 It checks Slack's request signature before doing anything, answers inside Slack's three-second window and starts the run in the background, and replies with the valid suites if you ask for one that doesn't exist. Its run-starting code later became the **Start test run** button in Watchdog.
 
-<sub>Watchdog is internal, so the bot's code stays private.</sub>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sir-tests-a-lot/sir-tests-a-lot-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/sir-tests-a-lot/sir-tests-a-lot-light.png">
+  <img alt="Slack channel: a /run-tests command, Sir Tests-a-lot replying that it is starting the E2E run with the lane, suite, branch and ticket, then a message only the requester sees with the link to the GitHub Actions run" src="assets/sir-tests-a-lot/sir-tests-a-lot-light.png">
+</picture>
+
+<sub>A mock of the bot's replies, on made-up demo values. Watchdog is internal, so the bot's code stays private.</sub>
 
 </details>
