@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="2026-stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="2026-stats-light.svg">
-  <img alt="2026 in numbers: 551 commits, 338 deployments, 24 repos touched, 238 tickets completed" src="2026-stats-light.svg">
+  <img alt="2026 in numbers: 680 commits, 489 deployments, 28 repos touched, 291 tickets completed" src="2026-stats-light.svg">
 </picture>
 
 #### Projects I'm proud of
