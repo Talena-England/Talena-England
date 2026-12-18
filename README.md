@@ -112,3 +112,51 @@ It checks Slack's request signature before doing anything, answers inside Slack'
 <sub>A mock of the bot's replies, on made-up demo values. Watchdog is internal, so the bot's code stays private.</sub>
 
 </details>
+
+<details>
+<summary><b>Testing knowledge base</b> · how each Otto feature works and how to test it</summary>
+<br>
+
+I started Otto's testing knowledge base so that anyone testing a feature, or any AI agent helping them, can read how it works first. It started as pages scattered across Notion. I moved them into one repo with a page per feature area (40 now), then added a regression checklist for 34 of them and a decision diagram for 18, each drawn from the code instead of from memory. Every page has the same short layout: how it works, how to test it, what to watch out for, and the decisions behind it. A test data page lists the demo clinics and logins to use, and says where the passwords live instead of what they are.
+
+Docs pull requests merge on their own once an AI review comes back clean, and a deploy opens its own docs update when it changes a feature, so the pages stay current without anyone chasing them. The Optimus dashboard reads the repo and shows the pages to the team.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/knowledge-base/area-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/knowledge-base/area-light.png">
+  <img alt="Knowledge base page for a made-up Visit reminders area, with a sidebar of areas and sections for how it works, how to test and what to watch out for" src="assets/knowledge-base/area-light.png">
+</picture>
+
+<details>
+<summary>More screenshots</summary>
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/knowledge-base/diagram-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/knowledge-base/diagram-light.png">
+  <img alt="Decision diagram for a made-up reminder rule: yes and no branches ending in skip, wait, send text and email, or send email only" src="assets/knowledge-base/diagram-light.png">
+</picture><br><sub>A decision diagram: every branch is a rule a tester can check</sub>
+
+</details>
+
+<sub>Mocks on made-up areas and rules. The knowledge base is internal, so its content stays private.</sub>
+
+</details>
+
+<details>
+<summary><b>Android mobile tests</b> · daily end-to-end runs of Otto's two mobile apps</summary>
+<br>
+
+Otto's two mobile apps, the pet parent app and the Scribe recording app, had no automated tests, so they were checked by hand on a phone. I built end-to-end tests that run on an Android emulator in GitHub Actions: the pet parent app covers signing in, opening a visit from a link, photo upload, video preview and offline behavior, and Scribe covers signing in, creating an appointment, picking a template, and recording, pausing and resuming. They run every morning, on demand, and on pull requests to either app, and the results report into Watchdog like every other suite.
+
+Most of the work was making it reliable on a cloud emulator: picking an emulator image that doesn't restart the app mid-test, retrying flaky downloads, caching builds so a full run takes about 15 minutes, and proving each fix on fresh runs instead of retries. iOS is the next step.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/android-tests/run-results-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/android-tests/run-results-light.png">
+  <img alt="Daily Android run for a made-up pet parent app: a phone showing a pet and next visit, and a results table with five passed flows and one failed video preview" src="assets/android-tests/run-results-light.png">
+</picture>
+
+<sub>A mock of a run, on made-up demo data. The apps and tests are internal, so their code stays private.</sub>
+
+</details>
