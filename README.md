@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="2026-stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="2026-stats-light.svg">
-  <img alt="2026 in numbers: 680 commits, 489 deployments, 28 repos touched, 291 tickets completed" src="2026-stats-light.svg">
+  <img alt="2026 in numbers: 694 commits, 503 deployments, 28 repos touched, 298 tickets completed" src="2026-stats-light.svg">
 </picture>
 
 #### Projects I'm proud of
@@ -114,10 +114,46 @@ It checks Slack's request signature before doing anything, answers inside Slack'
 </details>
 
 <details>
+<summary><b>QA in Optimus</b> · a QA workflow where AI workers research, plan and run the tests</summary>
+<br>
+
+I built the QA flow in Optimus, Otto's dashboard for AI-assisted work. A tester opens the QA tab and sees every ticket waiting for QA on one board. For each ticket, workers read the ticket and its pull requests, write a test plan, and run the automated checks on a QA lane. The tester reviews the plan, does the checks that need a person, and presses Pass or Fail, which moves the ClickUp ticket for them. They can also ask a question about the ticket in a Claude session, request a full send, and see their own and the team's numbers (rounds, sends back, tickets fixed by QA).
+
+Tests need real records, so I added **My test data** to Optimus Settings. Any signed-in user, QA or developer, can pick the clinics, users, pet parents and pets that workers should use first, and save up to 10 rules that match records across clinics, such as a clinic name that contains a word or an email that starts a certain way. Workers use a person's own picks first, then their rules, then the shared Test data doc. When a plan needs a record nobody has, it is flagged in the plan review with a plain description of what is missing and a link straight to My test data.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/qa-in-optimus/board-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/qa-in-optimus/board-light.png">
+  <img alt="QA board with columns for full send requests, ready for QA and in testing, and a ticket detail with Your checks, Pass, Fail and Ask about this ticket" src="assets/qa-in-optimus/board-light.png">
+</picture>
+
+<details>
+<summary>More screenshots</summary>
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/qa-in-optimus/test-data-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/qa-in-optimus/test-data-light.png">
+  <img alt="My test data in Optimus Settings: picked clinic, user, pet parent and pet records, saved rules that match by clinic name or email, and a form to add a rule" src="assets/qa-in-optimus/test-data-light.png">
+</picture><br><sub>Add test data once and every test run uses it</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/qa-in-optimus/plan-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/qa-in-optimus/plan-light.png">
+  <img alt="Test plan review: three checks need the tester, one flagged as missing test data with a link to My test data, and six automated checks ready to approve" src="assets/qa-in-optimus/plan-light.png">
+</picture><br><sub>A missing record is flagged before the run starts, not discovered halfway through</sub>
+
+</details>
+
+<sub>Mocks on made-up tickets and records. Optimus is internal, so its code stays private.</sub>
+
+</details>
+
+<details>
 <summary><b>Testing knowledge base</b> · how each Otto feature works and how to test it</summary>
 <br>
 
-I started Otto's testing knowledge base so that anyone testing a feature, or any AI agent helping them, can read how it works first. It started as pages scattered across Notion. I moved them into one repo with a page per feature area (40 now), then added a regression checklist for 34 of them and a decision diagram for 18, each drawn from the code instead of from memory. Every page has the same short layout: how it works, how to test it, what to watch out for, and the decisions behind it. A test data page lists the demo clinics and logins to use, and says where the passwords live instead of what they are.
+I started Otto's testing knowledge base so that anyone testing a feature, or any AI agent helping them, can read how it works first. It started as pages scattered across Notion. I moved them into one repo with a page per feature area (40 now), then added a regression checklist for 34 of them and a decision diagram for 26, each drawn from the code instead of from memory. Every page has the same short layout: how it works, how to test it, what to watch out for, and the decisions behind it. A test data page lists the demo clinics and logins to use, and says where the passwords live instead of what they are.
 
 Docs pull requests merge on their own once an AI review comes back clean, and a deploy opens its own docs update when it changes a feature, so the pages stay current without anyone chasing them. The Optimus dashboard reads the repo and shows the pages to the team.
 
